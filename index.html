@@ -28,15 +28,14 @@
         .eyebrow { margin:0 0 30px; color:var(--purple); font-size:12px; font-weight:600; letter-spacing:.28em; text-transform:uppercase; }
         h1 { margin:0; font-size:clamp(64px,11vw,150px); font-weight:650; letter-spacing:-.075em; line-height:.88; }
         .hero-copy { max-width:570px; margin:58px 0 0; color:var(--gray); font-size:clamp(16px,1.6vw,20px); font-weight:300; line-height:1.9; }
-        .brands-section { width:100%; overflow:hidden; background:var(--soft); }
-        .brands,.about,.services,.industries,.journey { padding:140px 0; }
-        .about,.services,.industries { border-top:1px solid var(--line); }
+        .about-section,.industries-section,.brands-section { background:var(--soft); }
+        .about,.services,.industries,.journey { padding:140px 0; }
+        .brands { padding:64px 0 72px; }
+        .brands .section-label { margin-bottom:28px; }
         .section-label { margin:0 0 68px; color:var(--gray); font-size:11px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; }
-        .brand-list { display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
-        .brand-name { display:inline-flex; align-items:flex-start; margin:0; color:var(--purple); font-size:clamp(38px,5vw,72px); font-weight:600; letter-spacing:-.055em; line-height:1; }
-        .brand-name.english { letter-spacing:-.045em; }
+        .brand-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); align-items:baseline; gap:24px; margin:0; padding:0; list-style:none; }
+        .brand-name { display:inline-flex; align-items:flex-start; color:var(--purple); font-size:clamp(19px,2.5vw,36px); font-weight:600; letter-spacing:-.045em; line-height:1.2; }
         .registered { margin:.08em 0 0 .16em; font-size:.25em; font-weight:500; letter-spacing:0; line-height:1; }
-        .brand-meta { display:block; margin-top:20px; color:var(--gray); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
         .about-grid { display:grid; grid-template-columns:.9fr 1.25fr; gap:80px; align-items:start; }
         .about h2 { margin:0; color:var(--purple); font-size:clamp(38px,4.5vw,64px); font-weight:550; letter-spacing:-.055em; line-height:1.15; white-space:nowrap; }
         .about h2 small { display:block; margin-top:20px; color:var(--gray); font-size:10px; font-weight:600; letter-spacing:.17em; line-height:1.5; text-transform:uppercase; }
@@ -51,7 +50,7 @@
         .service p { margin:0; color:var(--gray); font-size:15px; font-weight:300; line-height:1.8; }
         .inline-link { color:var(--purple); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(80,0,78,.35); }
         .inline-link:hover,.inline-link:focus-visible { border-bottom-color:var(--purple); }
-        .journey-section { width:100%; background:var(--soft); }
+        .journey-section { background:var(--white); }
         .journey-list { border-bottom:1px solid var(--line); }
         .milestone { display:grid; grid-template-columns:120px .85fr 1.35fr; gap:36px; align-items:start; border-top:1px solid var(--line); padding:38px 0; }
         .milestone-time { color:var(--purple); font-size:clamp(18px, 1.7vw, 24px); font-weight:550; line-height:1; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
@@ -67,6 +66,9 @@
         .company-en,.copyright,.filing { margin:0; color:var(--gray); font-size:11px; letter-spacing:.06em; line-height:1.9; }
         .filing { display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
         .filing img { width:14px; height:14px; }
+        @media (max-width:1000px) {
+            .brand-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        }
         @media (max-width:760px) {
             html { scrollbar-width:none; }
             html::-webkit-scrollbar,
@@ -83,8 +85,9 @@
             .hero-mark { top:-105px; right:0; width:230px; opacity:.05; }
             h1 { letter-spacing:-.06em; }
             .hero-copy { margin-top:42px; }
-            .brands,.about,.services,.industries,.journey { padding:96px 0; }
-            .brand-list { grid-template-columns:1fr; gap:58px; }
+            .about,.services,.industries,.journey { padding:96px 0; }
+            .brands { padding:48px 0 54px; }
+            .brand-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
             .about-grid { grid-template-columns:1fr; gap:42px; }
             .about-copy p { font-size:15px; line-height:1.9; }
             .service { grid-template-columns:1fr; gap:14px; padding:34px 0; }
@@ -125,50 +128,43 @@
                 <div class="hero-content">
                     <p class="eyebrow">Technology · Education · Publishing</p>
                     <h1 id="hero-title">德宽科技</h1>
-                    <p class="hero-copy">以技术连接知识与创造。我们提供软件开发、教育培训与电子出版物等数字化服务。</p>
+                    <p class="hero-copy">以技术连接知识与创造。我们自主研发与运营自有品牌的智能应用，为企业提供软件开发、AI 应用落地与持续技术支持，同时提供专业培训与电子出版服务。</p>
                 </div>
             </div>
         </section>
-        <section class="brands-section" aria-labelledby="brands-title">
-            <div class="brands page">
-                <p class="section-label" id="brands-title">Our Brands / 品牌</p>
-                <div class="brand-list">
-                    <div><p class="brand-name">德宽<sup class="registered">®</sup></p><span class="brand-meta">Technology &amp; Knowledge</span></div>
-                    <div><p class="brand-name">云宽<sup class="registered">®</sup></p><span class="brand-meta">Cloud &amp; Digital</span></div>
-                    <div><p class="brand-name english">DEKUAN<sup class="registered">®</sup></p><span class="brand-meta">Digital Innovation</span></div>
-                    <div><p class="brand-name english">瑞瑞同学<sup class="registered">®</sup></p><span class="brand-meta">AI-Driven Trademark Services</span></div>
-                </div>
-            </div>
-        </section>
-        <section class="about page" id="about" aria-labelledby="about-title">
-            <p class="section-label" id="about-title">About DEKUAN / 关于德宽</p>
-            <div class="about-grid">
-                <h2>持久耕耘<small>A Lasting Commitment to Technology</small></h2>
-                <div class="about-copy">
-                    <p class="about-lead">始于2005，持续创造技术的长期价值。</p>
-                    <p>北京德宽科技有限公司长期专注于软件研发、技术服务、技术咨询及专业技术培训，在计算机与网络安全、区块链、分布式系统、大数据、物联网、人工智能及金融科技等领域持续开展技术研发与项目实践。</p>
-                    <p>德宽®的技术积累始于2005年前后。从“微盾（VirtualWall）”系列安全产品起步，团队长期面对服务器安全、访问控制、流媒体防盗链和高并发系统等真实问题。我们相信，可靠的技术不应只存在于概念和演示中，更要经受复杂业务、持续流量与长期运行的检验。正是在一次次产品研发、线上实践和持续维护中，德宽逐渐建立起对系统稳定性、性能边界与工程质量的敬畏。</p>
-                    <p>随着技术不断演进，德宽®的研发视野从计算机与网络安全，逐步延伸至区块链、分布式系统、物联网、工业数字化、人工智能与金融科技。无论是自主研发区块链产品，探索去中心化网络与数据存储，还是参与煤矿大数据、智能感知及金融市场结构识别项目，我们始终关注技术如何真正进入业务、解决问题，并在真实环境中稳定运行。</p>
-                    <p>对德宽®而言，技术不是追逐短期热点的工具，而是一项需要耐心、判断与责任的长期工作。我们珍视对技术本身的热爱，也尊重每一行代码在实际系统中的成本与影响；既愿意探索新的技术边界，也重视软件的安全、可靠、可维护与可持续演进。</p>
-                    <p>在每一次合作中，我们希望先理解客户面对的真实问题，再选择适合的技术路径。我们不夸大技术，也不回避复杂性，而是以坦诚的沟通、务实的研发和长期的服务完成承诺。这份对技术的认真、对合作的真诚，以及日复一日的持续投入，构成了德宽®一路走来的基础。</p>
+        <section class="about-section" id="about" aria-labelledby="about-title">
+            <div class="about page">
+                <p class="section-label" id="about-title">About DEKUAN / 关于德宽</p>
+                <div class="about-grid">
+                    <h2>持久耕耘<small>A Lasting Commitment to Technology</small></h2>
+                    <div class="about-copy">
+                        <p class="about-lead">始于2005，持续创造技术的长期价值。</p>
+                        <p>北京德宽科技有限公司长期专注于软件研发、技术服务、技术咨询及专业技术培训，在计算机与网络安全、区块链、分布式系统、大数据、物联网、人工智能及金融科技等领域持续开展技术研发与项目实践。</p>
+                        <p>德宽®的技术积累始于2005年前后。从“微盾（VirtualWall）”系列安全产品起步，团队长期面对服务器安全、访问控制、流媒体防盗链和高并发系统等真实问题。我们相信，可靠的技术不应只存在于概念和演示中，更要经受复杂业务、持续流量与长期运行的检验。正是在一次次产品研发、线上实践和持续维护中，德宽逐渐建立起对系统稳定性、性能边界与工程质量的敬畏。</p>
+                        <p>随着技术不断演进，德宽®的研发视野从计算机与网络安全，逐步延伸至区块链、分布式系统、物联网、工业数字化、人工智能与金融科技。无论是自主研发区块链产品，探索去中心化网络与数据存储，还是参与煤矿大数据、智能感知及金融市场结构识别项目，我们始终关注技术如何真正进入业务、解决问题，并在真实环境中稳定运行。</p>
+                        <p>对德宽®而言，技术不是追逐短期热点的工具，而是一项需要耐心、判断与责任的长期工作。我们珍视对技术本身的热爱，也尊重每一行代码在实际系统中的成本与影响；既愿意探索新的技术边界，也重视软件的安全、可靠、可维护与可持续演进。</p>
+                        <p>在每一次合作中，我们希望先理解客户面对的真实问题，再选择适合的技术路径。我们不夸大技术，也不回避复杂性，而是以坦诚的沟通、务实的研发和长期的服务完成承诺。这份对技术的认真、对合作的真诚，以及日复一日的持续投入，构成了德宽®一路走来的基础。</p>
+                    </div>
                 </div>
             </div>
         </section>
         <section class="services page" id="business" aria-labelledby="services-title">
             <p class="section-label" id="services-title">Business / 业务范围</p>
             <div class="service-list">
-                <article class="service"><h2>智能应用<span>AI Applications</span></h2><p>面向企业与个人用户打造安全、隐私优先的智能应用产品。代表产品 <a class="inline-link" href="https://vorlinx.dekuan.org/" target="_blank" rel="noopener noreferrer">Vorlinx</a> 是一款 macOS 纯本地个人文件管理应用，支持跨文件夹资料连接与分组、自然语言搜索、文档阅读与自定义音色朗读，以及极简 Markdown 编辑；文件与 AI 模型均保留在本机，无需上传，支持离线使用。</p></article>
+                <article class="service"><h2>智能应用<span>AI Applications</span></h2><p>面向企业与个人用户打造安全、隐私优先的智能应用产品。代表产品 <a class="inline-link" href="https://vostlinx.dekuan.org/" target="_blank" rel="noopener noreferrer">Vostlinx</a> 是一款 macOS 纯本地个人文件管理应用，支持跨文件夹资料连接与分组、自然语言搜索、文档阅读与自定义音色朗读，以及极简 Markdown 编辑；文件与 AI 模型均保留在本机，无需上传，支持离线使用。</p></article>
                 <article class="service"><h2>数字产品<span>Digital Products</span></h2><p>计算机软件、可下载软件及电子出版物等数字化产品。</p></article>
                 <article class="service"><h2>教育与出版<span>Education &amp; Publishing</span></h2><p>教育培训、课程与知识服务，以及在线电子出版物服务。</p></article>
                 <article class="service"><h2>软件开发<span>Software Engineering</span></h2><p>软件设计与开发、技术咨询、云端应用及数字化解决方案。</p></article>
             </div>
         </section>
-        <section class="industries page" id="industries" aria-labelledby="industries-title">
-            <p class="section-label" id="industries-title">Industries / 服务领域</p>
-            <div class="service-list">
-                <article class="service"><h2>金融科技<span>Financial Technology</span></h2><p>面向金融机构与金融科技场景，提供软件架构设计、量化技术研发、系统建设、长期运维与持续演进服务。</p></article>
-                <article class="service"><h2>区块链<span>Blockchain Technology</span></h2><p>围绕区块链底层技术、分布式网络、去中心化应用与可信数据基础设施，提供软件研发、架构设计、工程化实施及技术咨询服务。</p></article>
-                <article class="service"><h2>人工智能<span>Artificial Intelligence</span></h2><p>面向企业级大模型与垂直行业模型落地，提供私有化部署、主流模型 API 集成、RAG 与 Hybrid RAG 知识库、智能应用开发及工程化实施服务。</p></article>
+        <section class="industries-section" id="industries" aria-labelledby="industries-title">
+            <div class="industries page">
+                <p class="section-label" id="industries-title">Industries / 服务领域</p>
+                <div class="service-list">
+                    <article class="service"><h2>金融科技<span>Financial Technology</span></h2><p>面向金融机构与金融科技场景，提供软件架构设计、量化技术研发、系统建设、长期运维与持续演进服务。</p></article>
+                    <article class="service"><h2>区块链<span>Blockchain Technology</span></h2><p>围绕区块链底层技术、分布式网络、去中心化应用与可信数据基础设施，提供软件研发、架构设计、工程化实施及技术咨询服务。</p></article>
+                    <article class="service"><h2>人工智能<span>Artificial Intelligence</span></h2><p>面向企业级大模型与垂直行业模型落地，提供私有化部署、主流模型 API 集成、RAG 与 Hybrid RAG 知识库、智能应用开发及工程化实施服务。</p></article>
+                </div>
             </div>
         </section>
         <section class="journey-section" id="journey" aria-labelledby="journey-title">
@@ -208,9 +204,22 @@
                     <article class="milestone">
                         <span class="milestone-time">2024</span>
                         <h3>企业大模型与智能应用<span>Enterprise AI &amp; LLM Applications</span></h3>
-                        <p>持续推进企业级大模型与垂直行业模型落地，提供大模型私有化部署、主流模型 API 集成、RAG 全链路企业应用及 Hybrid RAG 混合检索知识库建设，并持续开发面向企业与个人用户的 AI 应用产品，包括纯本地智能应用 <a class="inline-link" href="https://vorlinx.dekuan.org/" target="_blank" rel="noopener noreferrer">Vorlinx</a>。</p>
+                        <p>持续推进企业级大模型与垂直行业模型落地，提供大模型私有化部署、主流模型 API 集成、RAG 全链路企业应用及 Hybrid RAG 混合检索知识库建设，并持续开发面向企业与个人用户的 AI 应用产品，包括纯本地智能应用 <a class="inline-link" href="https://vostlinx.dekuan.org/" target="_blank" rel="noopener noreferrer">Vostlinx</a>。</p>
                     </article>
                 </div>
+            </div>
+        </section>
+        <section class="brands-section" aria-labelledby="brands-title">
+            <div class="brands page">
+                <p class="section-label" id="brands-title">Our Brands / 品牌</p>
+                <ul class="brand-list" role="list">
+                    <li><span class="brand-name">德宽<sup class="registered">®</sup></span></li>
+                    <li><span class="brand-name">云宽<sup class="registered">®</sup></span></li>
+                    <li><span class="brand-name">宽云</span></li>
+                    <li><span class="brand-name">DEKUAN<sup class="registered">®</sup></span></li>
+                    <li><span class="brand-name">瑞瑞同学<sup class="registered">®</sup></span></li>
+                    <li><span class="brand-name">Vostlinx</span></li>
+                </ul>
             </div>
         </section>
         <section class="slogan page" aria-labelledby="slogan-title">
