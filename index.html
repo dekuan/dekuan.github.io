@@ -50,6 +50,13 @@
         .service p { margin:0; color:var(--gray); font-size:15px; font-weight:300; line-height:1.8; }
         .inline-link { color:var(--purple); font-weight:500; text-decoration:none; border-bottom:1px solid rgba(80,0,78,.35); }
         .inline-link:hover,.inline-link:focus-visible { border-bottom-color:var(--purple); }
+        .products { margin-top:100px; }
+        .products .section-label { margin-bottom:32px; }
+        .product-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+        .product { display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:28px; border:1px solid var(--line); border-radius:16px; }
+        .product-logo { display:block; width:auto; max-width:100%; height:44px; object-fit:contain; object-position:left center; }
+        .product p { margin:0; color:var(--gray); font-size:16px; line-height:1.75; }
+        .product .inline-link { margin-top:auto; font-size:14px; }
         .journey-section { background:var(--white); }
         .journey-list { border-bottom:1px solid var(--line); }
         .milestone { display:grid; grid-template-columns:120px .85fr 1.35fr; gap:36px; align-items:start; border-top:1px solid var(--line); padding:38px 0; }
@@ -91,6 +98,10 @@
             .about-grid { grid-template-columns:1fr; gap:42px; }
             .about-copy p { font-size:15px; line-height:1.9; }
             .service { grid-template-columns:1fr; gap:14px; padding:34px 0; }
+            .products { margin-top:64px; }
+            .product-list { grid-template-columns:1fr; gap:16px; }
+            .product { padding:24px; }
+            .product-logo { height:clamp(30px,11vw,44px); }
             .milestone { grid-template-columns:1fr; gap:12px; padding:34px 0; }
             .milestone-time { padding-top:0; }
             .slogan { padding:120px 0 128px; }
@@ -151,11 +162,26 @@
         <section class="services page" id="business" aria-labelledby="services-title">
             <p class="section-label" id="services-title">Business / 业务范围</p>
             <div class="service-list">
-                <article class="service"><h2>智能应用<span>AI Applications</span></h2><p>面向企业与个人用户打造安全、隐私优先的智能应用产品。代表产品 <a class="inline-link" href="https://vostlinx.dekuan.org/" target="_blank" rel="noopener noreferrer">Vostlinx</a> 是一款 macOS 纯本地个人文件管理应用，支持跨文件夹资料连接与分组、自然语言搜索、文档阅读与自定义音色朗读，以及极简 Markdown 编辑；文件与 AI 模型均保留在本机，无需上传，支持离线使用。</p></article>
+                <article class="service"><h2>智能应用<span>AI Applications</span></h2><p>面向个人与企业研发并运营智能应用，围绕资料管理、知识检索和日常协作，将 AI 融入实际工作流程。</p></article>
                 <article class="service"><h2>数字产品<span>Digital Products</span></h2><p>计算机软件、可下载软件及电子出版物等数字化产品。</p></article>
                 <article class="service"><h2>教育与出版<span>Education &amp; Publishing</span></h2><p>教育培训、课程与知识服务，以及在线电子出版物服务。</p></article>
                 <article class="service"><h2>软件开发<span>Software Engineering</span></h2><p>软件设计与开发、技术咨询、云端应用及数字化解决方案。</p></article>
             </div>
+            <section class="products" id="products" aria-labelledby="products-title">
+                <h2 class="section-label" id="products-title">Our Products / 自研产品</h2>
+                <div class="product-list">
+                    <article class="product">
+                        <img class="product-logo" src="./images/vostlinx-brand-512.png" alt="Vostlinx" width="512" height="114" loading="lazy">
+                        <p>macOS 纯本地个人文件管理应用。支持跨文件夹整理资料、自然语言搜索和文档阅读，文件与 AI 模型留在设备上，可离线使用。</p>
+                        <a class="inline-link" href="https://vostlinx.dekuan.org/" aria-label="访问 Vostlinx 官网">访问产品官网</a>
+                    </article>
+                    <article class="product">
+                        <img class="product-logo" src="./images/rrtxai-logo-full-1600.png" alt="瑞瑞同学" width="1600" height="279" loading="lazy">
+                        <p>AI 会议助手。整理会议录音、各方观点与待办，并串联多场会议，帮助团队跟踪项目进展、分歧与风险。</p>
+                        <a class="inline-link" href="https://rrtx.dekuan.org/" aria-label="访问瑞瑞同学官网">访问产品官网</a>
+                    </article>
+                </div>
+            </section>
         </section>
         <section class="industries-section" id="industries" aria-labelledby="industries-title">
             <div class="industries page">
